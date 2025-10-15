@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10-Round Riddle Passcodes</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b1220;
+    color: #f0f0f0;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  .wrap {
+    max-width: 700px;
+    width: 90%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+  }
+  h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  #riddleBox {
+    margin: 20px 0;
+    font-size: 18px;
+  }
+  input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    width: 60%;
+    font-size: 16px;
+    margin-right: 6px;
+  }
+  button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #7c3aed;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .success {
+    color: #7fff7f;
+    margin-top: 20px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Riddle Treasure Hunt</h1>
+    <div id="riddleBox">Press start to begin your hunt!</div>
+    <input id="passInput" type="text" placeholder="Enter passcode" style="display:none;">
+    <button id="submitBtn">Start</button>
+    <div id="message" class="success"></div>
+  </div>
+
+<script>
+const ROUNDS = [
+  {q:"I speak without a mouth and hear without ears. What am I?", a:"echo"},
+  {q:"I’m tall when I’m young and short when I’m old. What am I?", a:"candle"},
+  {q:"I have keys but no locks. What am I?", a:"keyboard"},
+  {q:"The more you take, the more you leave behind. What am I?", a:"footsteps"},
+  {q:"I have cities but no houses; mountains but no trees; and water but no fish. What am I?", a:"map"},
+  {q:"I have a head and a tail but no body. What am I?", a:"coin"},
+  {q:"What gets wetter as it dries?", a:"towel"},
+  {q:"Feed me and I live, give me a drink and I die. What am I?", a:"fire"},
+  {q:"What can travel around the world while staying in a corner?", a:"stamp"},
+  {q:"What has to be broken before you can use it?", a:"egg"}
+];
+
+let round = 0;
+const riddleBox = document.getElementById('riddleBox');
+const input = document.getElementById('passInput');
+const btn = document.getElementById('submitBtn');
+const message = document.getElementById('message');
+
+btn.addEventListener('click', () => {
+  if (btn.textContent === 'Start') {
+    startRound();
+  } else if (btn.textContent === 'Submit') {
+    checkAnswer();
+  } else if (btn.textContent === 'Start Over') {
+    resetGame();
+  }
+});
+
+function startRound() {
+  riddleBox.textContent = `Round ${round + 1}: ${ROUNDS[round].q}`;
+  input.style.display = 'inline-block';
+  input.value = '';
+  input.focus();
+  btn.textContent = 'Submit';
+  message.textContent = '';
+}
+
+function checkAnswer() {
+  const val = input.value.trim().toLowerCase();
+  if (!val) {
+    message.textContent = 'Please enter your answer.';
+    return;
+  }
+  if (val === ROUNDS[round].a.toLowerCase()) {
+    round++;
+    if (round < ROUNDS.length) {
+      riddleBox.textContent = `✅ Correct! Next Round ${round + 1}: ${ROUNDS[round].q}`;
+      input.value = '';
+      message.textContent = '';
+    } else {
+      finishHunt();
+    }
+  } else {
+    message.textContent = '❌ Wrong answer, try again!';
+  }
+}
+
+function finishHunt() {
+  riddleBox.textContent = '🎉 Hey! You have successfully completed the hunt!';
+  input.style.display = 'none';
+  btn.textContent = 'Start Over';
+  message.textContent = '';
+}
+
+function resetGame() {
+  round = 0;
+  btn.textContent = 'Start';
+  riddleBox.textContent = 'Press start to begin your hunt!';
+  input.style.display = 'none';
+  message.textContent = '';
+}
+</script>
+</body>
+</html>
